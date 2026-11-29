@@ -1,5 +1,5 @@
 $ node mongodb-connect.js
-[HEARTBEAT] Success 2026-11-12T15:55:12.616Z
+[HEARTBEAT] Success 2026-11-29T19:15:01.366Z
 Ping: { ok: 1 }
 Version: 7.0.24
 Databases: {
@@ -13,81 +13,83 @@ Databases: {
   ok: 1
 }
 Collections: []
-[HEARTBEAT] Success 2026-11-12T15:55:13.632Z
-[HEARTBEAT] Success 2026-11-12T15:55:14.133Z
+[HEARTBEAT] Success 2026-11-29T19:15:02.374Z
+[HEARTBEAT] Success 2026-11-29T19:15:02.875Z
 Client closed
+$ MONGODB_URI=invalid-uri node mongodb-connect.js
+Invalid scheme, expected connection string to start with "mongodb://" or "mongodb+srv://"
 $ node mongodb-crud.js
-insertOne: new ObjectId('6af5e162d2031ee4c45bff7b')
+insertOne: new ObjectId('6b0c79b715e8e42a3faf99bc')
 insertMany: {
-  '0': new ObjectId('6af5e162d2031ee4c45bff7c'),
-  '1': new ObjectId('6af5e162d2031ee4c45bff7d')
+  '0': new ObjectId('6b0c79b715e8e42a3faf99bd'),
+  '1': new ObjectId('6b0c79b715e8e42a3faf99be')
 }
 All demo documents: [
   {
-    _id: new ObjectId('6af5e162d2031ee4c45bff7b'),
+    _id: new ObjectId('6b0c79b715e8e42a3faf99bc'),
     name: 'Trofim',
     grade: 4.5,
     group_name: '477',
     course: 2,
-    created_at: 2026-11-12T15:55:14.513Z,
-    demo: 'crud-1794498914484'
+    created_at: 2026-11-29T19:15:03.447Z,
+    demo: 'crud-1795979703416'
   },
   {
-    _id: new ObjectId('6af5e162d2031ee4c45bff7c'),
+    _id: new ObjectId('6b0c79b715e8e42a3faf99bd'),
     name: 'Anna',
     grade: 3.8,
     group_name: '477',
     course: 2,
-    created_at: 2026-11-12T15:55:14.516Z,
-    demo: 'crud-1794498914484'
+    created_at: 2026-11-29T19:15:03.450Z,
+    demo: 'crud-1795979703416'
   },
   {
-    _id: new ObjectId('6af5e162d2031ee4c45bff7d'),
+    _id: new ObjectId('6b0c79b715e8e42a3faf99be'),
     name: 'Ivan',
     grade: 2.5,
     group_name: '477',
     course: 2,
-    created_at: 2026-11-12T15:55:14.516Z,
-    demo: 'crud-1794498914484'
+    created_at: 2026-11-29T19:15:03.450Z,
+    demo: 'crud-1795979703416'
   }
 ]
 Filter/sort/page: [
   {
-    _id: new ObjectId('6af5e162d2031ee4c45bff7b'),
+    _id: new ObjectId('6b0c79b715e8e42a3faf99bc'),
     name: 'Trofim',
     grade: 4.5,
     group_name: '477',
     course: 2,
-    created_at: 2026-11-12T15:55:14.513Z,
-    demo: 'crud-1794498914484'
+    created_at: 2026-11-29T19:15:03.447Z,
+    demo: 'crud-1795979703416'
   },
   {
-    _id: new ObjectId('6af5e162d2031ee4c45bff7c'),
+    _id: new ObjectId('6b0c79b715e8e42a3faf99bd'),
     name: 'Anna',
     grade: 3.8,
     group_name: '477',
     course: 2,
-    created_at: 2026-11-12T15:55:14.516Z,
-    demo: 'crud-1794498914484'
+    created_at: 2026-11-29T19:15:03.450Z,
+    demo: 'crud-1795979703416'
   },
   {
-    _id: new ObjectId('6af5e162d2031ee4c45bff7d'),
+    _id: new ObjectId('6b0c79b715e8e42a3faf99be'),
     name: 'Ivan',
     grade: 2.5,
     group_name: '477',
     course: 2,
-    created_at: 2026-11-12T15:55:14.516Z,
-    demo: 'crud-1794498914484'
+    created_at: 2026-11-29T19:15:03.450Z,
+    demo: 'crud-1795979703416'
   }
 ]
 findOne: {
-  _id: new ObjectId('6af5e162d2031ee4c45bff7b'),
+  _id: new ObjectId('6b0c79b715e8e42a3faf99bc'),
   name: 'Trofim',
   grade: 4.5,
   group_name: '477',
   course: 2,
-  created_at: 2026-11-12T15:55:14.513Z,
-  demo: 'crud-1794498914484'
+  created_at: 2026-11-29T19:15:03.447Z,
+  demo: 'crud-1795979703416'
 }
 Projection: [
   { name: 'Trofim', grade: 4.5 },
@@ -111,100 +113,88 @@ updateMany: {
 deleteOne: { acknowledged: true, deletedCount: 1 }
 deleteMany: { acknowledged: true, deletedCount: 1 }
 $ node mongodb-advanced.js
-Cursor count: 1000000 peak heap: 77054864
+Cursor count: 1000000 peak heap: 117772240
 next(): {
-  _id: new ObjectId('6af5e1626d017f662c8cec57'),
+  _id: new ObjectId('6b0c79b71d4de39a1c8650ca'),
   name: 'Ivan Petrov',
   group_name: '478',
   course: 1,
   grade: 3,
   email: 'student0@example.com'
 }
-toArray count: 1000000 heap delta: 372535168
+toArray() with 48 MiB heap: FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+toArray count: 1000000 heap delta: 409604968
 Average grades: [ { _id: '478', average: 3.9 }, { _id: '477', average: 4 } ]
 By course: [
+  { _id: 3, count: 250000 },
   { _id: 2, count: 250000 },
-  { _id: 4, count: 250000 },
   { _id: 1, count: 250000 },
-  { _id: 3, count: 250000 }
+  { _id: 4, count: 250000 }
 ]
 Top 10: [
   {
-    _id: new ObjectId('6af5e1626d017f662c8cec7e'),
+    _id: new ObjectId('6b0c79b71d4de39a1c8650f1'),
     name: 'Anna Ivanova',
     grade: 4.9
   },
   {
-    _id: new ObjectId('6af5e1626d017f662c8cecce'),
+    _id: new ObjectId('6b0c79b71d4de39a1c865141'),
     name: 'Anna Ivanova',
     grade: 4.9
   },
   {
-    _id: new ObjectId('6af5e1626d017f662c8cecf6'),
+    _id: new ObjectId('6b0c79b71d4de39a1c865169'),
     name: 'Anna Ivanova',
     grade: 4.9
   },
   {
-    _id: new ObjectId('6af5e1626d017f662c8cec6a'),
+    _id: new ObjectId('6b0c79b71d4de39a1c8650dd'),
     name: 'Anna Ivanova',
     grade: 4.9
   },
   {
-    _id: new ObjectId('6af5e1626d017f662c8cec92'),
+    _id: new ObjectId('6b0c79b71d4de39a1c865105'),
     name: 'Anna Ivanova',
     grade: 4.9
   },
   {
-    _id: new ObjectId('6af5e1626d017f662c8cece2'),
+    _id: new ObjectId('6b0c79b71d4de39a1c865155'),
     name: 'Anna Ivanova',
     grade: 4.9
   },
   {
-    _id: new ObjectId('6af5e1626d017f662c8ced1e'),
+    _id: new ObjectId('6b0c79b71d4de39a1c865191'),
     name: 'Anna Ivanova',
     grade: 4.9
   },
   {
-    _id: new ObjectId('6af5e1626d017f662c8ced0a'),
+    _id: new ObjectId('6b0c79b71d4de39a1c86517d'),
     name: 'Anna Ivanova',
     grade: 4.9
   },
   {
-    _id: new ObjectId('6af5e1626d017f662c8cecba'),
+    _id: new ObjectId('6b0c79b71d4de39a1c86512d'),
     name: 'Anna Ivanova',
     grade: 4.9
   },
   {
-    _id: new ObjectId('6af5e1626d017f662c8ceca6'),
+    _id: new ObjectId('6b0c79b71d4de39a1c865119'),
     name: 'Anna Ivanova',
     grade: 4.9
   }
 ]
-Join: [
-  {
-    _id: new ObjectId('6af5e1626d017f662c8cec55'),
-    group_name: '477',
-    curator: 'Ivan Petrov',
-    students: [ [Object] ]
-  },
-  {
-    _id: new ObjectId('6af5e1626d017f662c8cec56'),
-    group_name: '478',
-    curator: 'Anna Orlova',
-    students: [ [Object] ]
-  }
-]
+Join: [{"_id":"6b0c79b71d4de39a1c8650c8","group_name":"477","curator":"Ivan Petrov","students":[{"count":500000}]},{"_id":"6b0c79b71d4de39a1c8650c9","group_name":"478","curator":"Anna Orlova","students":[{"count":500000}]}]
 Without index: {
   executionSuccess: true,
   nReturned: 1,
-  executionTimeMillis: 449,
+  executionTimeMillis: 462,
   totalKeysExamined: 0,
   totalDocsExamined: 1000000,
   executionStages: {
     stage: 'COLLSCAN',
     filter: { email: [Object] },
     nReturned: 1,
-    executionTimeMillisEstimate: 20,
+    executionTimeMillisEstimate: 9,
     works: 1000001,
     advanced: 1,
     needTime: 999999,
@@ -219,7 +209,7 @@ Without index: {
 With index: {
   executionSuccess: true,
   nReturned: 1,
-  executionTimeMillis: 1,
+  executionTimeMillis: 0,
   totalKeysExamined: 1,
   totalDocsExamined: 1,
   executionStages: {
@@ -263,29 +253,36 @@ With index: {
     }
   }
 }
+Indexes: [
+  '_id_',
+  'group_name_1',
+  'group_name_1_grade_-1',
+  'email_1',
+  'name_text'
+]
 Text search: [
   {
-    _id: new ObjectId('6af5e1666d017f662c946419'),
+    _id: new ObjectId('6b0c79be1d4de39a1c958ad4'),
     name: 'Ivan Petrov',
     score: 0.75
   },
   {
-    _id: new ObjectId('6af5e1686d017f662c9980bf'),
+    _id: new ObjectId('6b0c79bc1d4de39a1c90c1f0'),
     name: 'Ivan Petrov',
     score: 0.75
   },
   {
-    _id: new ObjectId('6af5e1686d017f662c9a66e5'),
+    _id: new ObjectId('6b0c79bb1d4de39a1c8fbca4'),
     name: 'Ivan Petrov',
     score: 0.75
   },
   {
-    _id: new ObjectId('6af5e1656d017f662c92da65'),
+    _id: new ObjectId('6b0c79b91d4de39a1c8b5d42'),
     name: 'Ivan Petrov',
     score: 0.75
   },
   {
-    _id: new ObjectId('6af5e1686d017f662c98b489'),
+    _id: new ObjectId('6b0c79bd1d4de39a1c9404a2'),
     name: 'Ivan Petrov',
     score: 0.75
   }

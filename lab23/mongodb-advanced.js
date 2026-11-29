@@ -42,6 +42,14 @@ withDb(async (db) => {
     } finally {
       await nextCursor.close();
     }
+    // Run the memory-limited example in its own process so the main lab can continue.
+    const { spawnSync } = require("node:child_process");
+    const limited = spawnSync(process.execPath, [
+      "--max-old-space-size=48", require.resolve("./limited-read"), name,
+    ], { encoding: "utf8", timeout: 60000 });
+    if (limited.error) throw limited.error;
+    assert.match(limited.stderr, /heap out of memory/i);
+    console.log("toArray() with 48 MiB heap:", limited.stderr.split("\n").find(line => /heap out of memory/i.test(line)).trim());
     const before = process.memoryUsage().heapUsed;
     const all = await records.find().toArray();
     console.log(
@@ -76,7 +84,7 @@ withDb(async (db) => {
         .toArray(),
     );
     console.log(
-      "Join:",
+      "Join:", JSON.stringify(
       await groups
         .aggregate([
           {
@@ -89,7 +97,7 @@ withDb(async (db) => {
             },
           },
         ])
-        .toArray(),
+        .toArray()),
     );
     console.log(
       "Without index:",
@@ -111,6 +119,7 @@ withDb(async (db) => {
       ).executionStats,
     );
     await records.createIndex({ name: "text" });
+    console.log("Indexes:", (await records.indexes()).map(index => index.name));
     console.log(
       "Text search:",
       await records

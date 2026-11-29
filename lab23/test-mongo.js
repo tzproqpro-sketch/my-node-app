@@ -10,6 +10,13 @@ async function main() {
       "mongodb-crud.js",
       "mongodb-advanced.js",
     ]) {
+      if (file === "mongodb-crud.js") {
+        const invalid = require("node:child_process").spawnSync(process.execPath, ["mongodb-connect.js"], {
+          env: { ...process.env, MONGODB_URI: "invalid-uri" }, encoding: "utf8",
+        });
+        require("node:assert/strict").match(invalid.stderr, /Invalid scheme/i);
+        lines.push("$ MONGODB_URI=invalid-uri node mongodb-connect.js", invalid.stderr.trim());
+      }
       await new Promise((resolve, reject) => {
         const child = spawn(process.execPath, [file], {
           env: {

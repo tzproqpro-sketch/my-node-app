@@ -1,7 +1,6 @@
 const Router = require("@koa/router");
 const controller = require("../controllers/userController");
 const service = require("../services/userService");
-const { User } = require("../models/user");
 const { validate } = require("../models/user");
 function validateBody(partial) {
   return async (ctx, next) => {
@@ -20,7 +19,7 @@ router.get("/stats", async (ctx) => {
 router.get("/export", async (ctx) => {
   ctx.type = "text/csv";
   const { Readable } = require("node:stream");
-  const cursor = User.collection().find();
+  const cursor = service.exportCursor();
   ctx.body = Readable.from(
     (async function* () {
       yield "name,email,group_name,age,course\r\n";

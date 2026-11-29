@@ -1,33 +1,52 @@
-POST  -> 201
-{"data":{"name":"Trofim Zubelik","email":"trofim@example.com","group_name":"BBMO-01-23","age":20,"course":2,"created_at":"2026-11-12T16:04:28.437Z","_id":"6af5e38c920e4df354341544"}}
-POST  -> 409
+Koa listening on http://127.0.0.1:57176
+POST /api/users -> 201
+X-Group: BBMO-01-23
+{"data":{"name":"Trofim Zubelik","email":"trofim@example.com","group_name":"BBMO-01-23","age":20,"course":2,"created_at":"2026-11-29T19:14:17.071Z","_id":"6b0c7989be4aee6f2b62c316"}}
+GET /api/users -> 200
+X-Group: BBMO-01-23
+{"data":[{"_id":"6b0c7989be4aee6f2b62c316","name":"Trofim Zubelik","email":"trofim@example.com","group_name":"BBMO-01-23","age":20,"course":2,"created_at":"2026-11-29T19:14:17.071Z"}],"pagination":{"total":1,"page":1,"limit":10,"pages":1}}
+POST /api/users -> 409
+X-Group: BBMO-01-23
 {"error":"Email already exists","status":409}
-POST  -> 400
+POST /api/users -> 400
+X-Group: BBMO-01-23
 {"error":"Validation failed","status":400,"details":[{"field":"name","message":"\"name\" length must be at least 2 characters long"},{"field":"email","message":"\"email\" must be a valid email"},{"field":"group_name","message":"\"group_name\" is required"},{"field":"age","message":"\"age\" is required"}]}
-GET /6af5e38c920e4df354341544 -> 200
-{"data":{"_id":"6af5e38c920e4df354341544","name":"Trofim Zubelik","email":"trofim@example.com","group_name":"BBMO-01-23","age":20,"course":2,"created_at":"2026-11-12T16:04:28.437Z"}}
-PUT /6af5e38c920e4df354341544 -> 200
-{"data":{"_id":"6af5e38c920e4df354341544","name":"Trofim Zubelik","email":"trofim@example.com","group_name":"BBMO-01-23","age":21,"course":2,"created_at":"2026-11-12T16:04:28.437Z"}}
-PUT /6af5e38c920e4df354341544 -> 400
+GET /api/users/6b0c7989be4aee6f2b62c316 -> 200
+X-Group: BBMO-01-23
+{"data":{"_id":"6b0c7989be4aee6f2b62c316","name":"Trofim Zubelik","email":"trofim@example.com","group_name":"BBMO-01-23","age":20,"course":2,"created_at":"2026-11-29T19:14:17.071Z"}}
+PUT /api/users/6b0c7989be4aee6f2b62c316 -> 200
+X-Group: BBMO-01-23
+{"data":{"_id":"6b0c7989be4aee6f2b62c316","name":"Trofim Zubelik","email":"trofim@example.com","group_name":"BBMO-01-23","age":21,"course":2,"created_at":"2026-11-29T19:14:17.071Z"}}
+PUT /api/users/6b0c7989be4aee6f2b62c316 -> 400
+X-Group: BBMO-01-23
 {"error":"Validation failed","status":400,"details":[{"field":"age","message":"\"age\" must be greater than or equal to 16"}]}
-GET ?page=1&limit=1&group_name=BBMO-01-23&course=2&age_min=18&age_max=25&sort=-age -> 200
-{"data":[{"_id":"6af5e38c920e4df354341544","name":"Trofim Zubelik","email":"trofim@example.com","group_name":"BBMO-01-23","age":21,"course":2,"created_at":"2026-11-12T16:04:28.437Z"}],"pagination":{"total":1,"page":1,"limit":1,"pages":1}}
-GET /search?q=Trofim -> 200
-{"data":[{"_id":"6af5e38c920e4df354341544","name":"Trofim Zubelik","email":"trofim@example.com","group_name":"BBMO-01-23","age":21,"course":2,"created_at":"2026-11-12T16:04:28.437Z","score":1.4166666666666665}],"pagination":{"total":1,"page":1,"limit":10,"pages":1},"found":1}
-GET ?page=0 -> 400
+GET /api/users?page=1&limit=1&group_name=BBMO-01-23&course=2&age_min=18&age_max=25&sort=-age -> 200
+X-Group: BBMO-01-23
+{"data":[{"_id":"6b0c7989be4aee6f2b62c316","name":"Trofim Zubelik","email":"trofim@example.com","group_name":"BBMO-01-23","age":21,"course":2,"created_at":"2026-11-29T19:14:17.071Z"}],"pagination":{"total":1,"page":1,"limit":1,"pages":1}}
+GET /api/users/search?q=Trofim -> 200
+X-Group: BBMO-01-23
+{"data":[{"_id":"6b0c7989be4aee6f2b62c316","name":"Trofim Zubelik","email":"trofim@example.com","group_name":"BBMO-01-23","age":21,"course":2,"created_at":"2026-11-29T19:14:17.071Z","score":1.4166666666666665}],"pagination":{"total":1,"page":1,"limit":10,"pages":1},"found":1}
+GET /api/users?page=0 -> 400
+X-Group: BBMO-01-23
 {"error":"Invalid query parameters","status":400}
-GET ?limit=101 -> 400
+GET /api/users?limit=101 -> 400
+X-Group: BBMO-01-23
 {"error":"Invalid query parameters","status":400}
-GET ?sort=unknown -> 400
+GET /api/users?sort=unknown -> 400
+X-Group: BBMO-01-23
 {"error":"Invalid query parameters","status":400}
-GET /stats -> 200
+GET /api/users/stats -> 200
+X-Group: BBMO-01-23
 {"data":{"summary":[{"_id":null,"total":1,"averageAge":21}],"byGroup":[{"_id":"BBMO-01-23","count":1}],"byCourse":[{"_id":2,"count":1}]}}
-GET /export -> 200
+GET /api/users/export -> 200
+X-Group: BBMO-01-23
 name,email,group_name,age,course
 "Trofim Zubelik","trofim@example.com","BBMO-01-23","21","2"
 
-DELETE /6af5e38c920e4df354341544 -> 200
+DELETE /api/users/6b0c7989be4aee6f2b62c316 -> 200
+X-Group: BBMO-01-23
 {"data":{"deleted":true}}
-GET /6af5e38c920e4df354341544 -> 404
+GET /api/users/6b0c7989be4aee6f2b62c316 -> 404
+X-Group: BBMO-01-23
 {"error":"User not found","status":404}
 All checks passed against real isolated MongoDB.

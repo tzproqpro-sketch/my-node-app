@@ -13,6 +13,7 @@ async function main() {
     const app = await createApp(client.db("lab24_test"));
     server = app.listen(0);
     const base = "http://127.0.0.1:" + server.address().port;
+    lines.push("Koa listening on " + base);
     async function request(path, method = "GET", data, expected = 200) {
       const response = await fetch(base + "/api/users" + path, {
         method,
@@ -22,7 +23,7 @@ async function main() {
       const text = await response.text();
       assert.equal(response.status, expected, text);
       assert.equal(response.headers.get("x-group"), "BBMO-01-23");
-      lines.push(method + " " + path + " -> " + response.status, text);
+      lines.push(method + " /api/users" + path + " -> " + response.status, "X-Group: " + response.headers.get("x-group"), text);
       return response.headers.get("content-type").includes("json")
         ? JSON.parse(text)
         : text;
@@ -36,6 +37,7 @@ async function main() {
     };
     const created = await request("", "POST", data, 201);
     const id = created.data._id;
+    await request("");
     await request("", "POST", data, 409);
     await request("", "POST", { name: "x", email: "invalid" }, 400);
     assert.equal((await request("/" + id)).data.age, 20);

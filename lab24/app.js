@@ -1,9 +1,7 @@
+const router = require("./routes/users");
 require("dotenv").config({ quiet: true });
 const Koa = require("koa");
-const Router = require("@koa/router");
 const bodyParser = require("koa-bodyparser");
-const controller = require("./controllers/userController");
-const service = require("./services/userService");
 const { connect } = require("./db");
 const { User } = require("./models/user");
 async function createApp(db) {
@@ -30,43 +28,6 @@ async function createApp(db) {
     await next();
   });
   app.use(bodyParser());
-  const router = new Router({ prefix: "/api/users" });
-  router.get("/search", async (ctx) => {
-    const result = await service.list(ctx.query);
-    ctx.body = { ...result, found: result.pagination.total };
-  });
-  router.get("/stats", async (ctx) => {
-    ctx.body = { data: await service.stats() };
-  });
-  router.get("/export", async (ctx) => {
-    ctx.type = "text/csv";
-    const { Readable } = require("node:stream");
-    const cursor = User.collection().find();
-    ctx.body = Readable.from(
-      (async function* () {
-        yield "name,email,group_name,age,course\r\n";
-        try {
-          for await (const user of cursor)
-            yield (
-              ["name", "email", "group_name", "age", "course"]
-                .map(
-                  (key) =>
-                    '"' + String(user[key] ?? "").replaceAll('"', '""') + '"',
-                )
-                .join(",") + "\r\n"
-            );
-        } finally {
-          await cursor.close();
-        }
-      })(),
-    );
-  });
-  router
-    .get("/", controller.getAll)
-    .get("/:id", controller.getOne)
-    .post("/", controller.create)
-    .put("/:id", controller.update)
-    .delete("/:id", controller.remove);
   app.use(router.routes()).use(router.allowedMethods());
   app.use((ctx) => {
     ctx.status = 404;

@@ -1,0 +1,290 @@
+$ node mongodb-connect.js
+[HEARTBEAT] Success 2026-11-29T19:19:08.043Z
+Ping: { ok: 1 }
+Version: 7.0.24
+Databases: {
+  databases: [
+    { name: 'admin', sizeOnDisk: 8192, empty: false },
+    { name: 'config', sizeOnDisk: 12288, empty: false },
+    { name: 'local', sizeOnDisk: 8192, empty: false }
+  ],
+  totalSize: 28672,
+  totalSizeMb: 0,
+  ok: 1
+}
+Collections: []
+[HEARTBEAT] Success 2026-11-29T19:19:09.047Z
+[HEARTBEAT] Success 2026-11-29T19:19:09.547Z
+Client closed
+$ MONGODB_URI=invalid-uri node mongodb-connect.js
+Invalid scheme, expected connection string to start with "mongodb://" or "mongodb+srv://"
+$ node mongodb-crud.js
+insertOne: new ObjectId('6b0c7aaec1aea06ad3af8135')
+insertMany: {
+  '0': new ObjectId('6b0c7aaec1aea06ad3af8136'),
+  '1': new ObjectId('6b0c7aaec1aea06ad3af8137')
+}
+All demo documents: [
+  {
+    _id: new ObjectId('6b0c7aaec1aea06ad3af8135'),
+    name: 'Trofim',
+    grade: 4.5,
+    group_name: '477',
+    course: 2,
+    created_at: 2026-11-29T19:19:10.092Z,
+    demo: 'crud-1795979950073'
+  },
+  {
+    _id: new ObjectId('6b0c7aaec1aea06ad3af8136'),
+    name: 'Anna',
+    grade: 3.8,
+    group_name: '477',
+    course: 2,
+    created_at: 2026-11-29T19:19:10.094Z,
+    demo: 'crud-1795979950073'
+  },
+  {
+    _id: new ObjectId('6b0c7aaec1aea06ad3af8137'),
+    name: 'Ivan',
+    grade: 2.5,
+    group_name: '477',
+    course: 2,
+    created_at: 2026-11-29T19:19:10.094Z,
+    demo: 'crud-1795979950073'
+  }
+]
+Filter/sort/page: [
+  {
+    _id: new ObjectId('6b0c7aaec1aea06ad3af8135'),
+    name: 'Trofim',
+    grade: 4.5,
+    group_name: '477',
+    course: 2,
+    created_at: 2026-11-29T19:19:10.092Z,
+    demo: 'crud-1795979950073'
+  },
+  {
+    _id: new ObjectId('6b0c7aaec1aea06ad3af8136'),
+    name: 'Anna',
+    grade: 3.8,
+    group_name: '477',
+    course: 2,
+    created_at: 2026-11-29T19:19:10.094Z,
+    demo: 'crud-1795979950073'
+  },
+  {
+    _id: new ObjectId('6b0c7aaec1aea06ad3af8137'),
+    name: 'Ivan',
+    grade: 2.5,
+    group_name: '477',
+    course: 2,
+    created_at: 2026-11-29T19:19:10.094Z,
+    demo: 'crud-1795979950073'
+  }
+]
+findOne: {
+  _id: new ObjectId('6b0c7aaec1aea06ad3af8135'),
+  name: 'Trofim',
+  grade: 4.5,
+  group_name: '477',
+  course: 2,
+  created_at: 2026-11-29T19:19:10.092Z,
+  demo: 'crud-1795979950073'
+}
+Projection: [
+  { name: 'Trofim', grade: 4.5 },
+  { name: 'Anna', grade: 3.8 },
+  { name: 'Ivan', grade: 2.5 }
+]
+updateOne: {
+  acknowledged: true,
+  modifiedCount: 1,
+  upsertedId: null,
+  upsertedCount: 0,
+  matchedCount: 1
+}
+updateMany: {
+  acknowledged: true,
+  modifiedCount: 3,
+  upsertedId: null,
+  upsertedCount: 0,
+  matchedCount: 3
+}
+deleteOne: { acknowledged: true, deletedCount: 1 }
+deleteMany: { acknowledged: true, deletedCount: 1 }
+$ node mongodb-advanced.js
+Cursor count: 1000000 peak heap: 116495232
+next(): {
+  _id: new ObjectId('6b0c7aaee4d8af2e7e2dfa7f'),
+  name: 'Ivan Petrov',
+  group_name: '478',
+  course: 1,
+  grade: 3,
+  email: 'student0@example.com'
+}
+toArray() with 48 MiB heap: FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+toArray count: 1000000 heap delta: 408232872
+Average grades: [ { _id: '478', average: 3.9 }, { _id: '477', average: 4 } ]
+By course: [
+  { _id: 2, count: 250000 },
+  { _id: 3, count: 250000 },
+  { _id: 1, count: 250000 },
+  { _id: 4, count: 250000 }
+]
+Top 10: [
+  {
+    _id: new ObjectId('6b0c7aaee4d8af2e7e2dfaa6'),
+    name: 'Anna Ivanova',
+    grade: 4.9
+  },
+  {
+    _id: new ObjectId('6b0c7aaee4d8af2e7e2dfaf6'),
+    name: 'Anna Ivanova',
+    grade: 4.9
+  },
+  {
+    _id: new ObjectId('6b0c7aaee4d8af2e7e2dfb1e'),
+    name: 'Anna Ivanova',
+    grade: 4.9
+  },
+  {
+    _id: new ObjectId('6b0c7aaee4d8af2e7e2dfa92'),
+    name: 'Anna Ivanova',
+    grade: 4.9
+  },
+  {
+    _id: new ObjectId('6b0c7aaee4d8af2e7e2dfaba'),
+    name: 'Anna Ivanova',
+    grade: 4.9
+  },
+  {
+    _id: new ObjectId('6b0c7aaee4d8af2e7e2dfb0a'),
+    name: 'Anna Ivanova',
+    grade: 4.9
+  },
+  {
+    _id: new ObjectId('6b0c7aaee4d8af2e7e2dfb46'),
+    name: 'Anna Ivanova',
+    grade: 4.9
+  },
+  {
+    _id: new ObjectId('6b0c7aaee4d8af2e7e2dfb32'),
+    name: 'Anna Ivanova',
+    grade: 4.9
+  },
+  {
+    _id: new ObjectId('6b0c7aaee4d8af2e7e2dfae2'),
+    name: 'Anna Ivanova',
+    grade: 4.9
+  },
+  {
+    _id: new ObjectId('6b0c7aaee4d8af2e7e2dface'),
+    name: 'Anna Ivanova',
+    grade: 4.9
+  }
+]
+Join: [{"_id":"6b0c7aaee4d8af2e7e2dfa7d","group_name":"477","curator":"Ivan Petrov","students":[{"count":500000}]},{"_id":"6b0c7aaee4d8af2e7e2dfa7e","group_name":"478","curator":"Anna Orlova","students":[{"count":500000}]}]
+Without index: {
+  executionSuccess: true,
+  nReturned: 1,
+  executionTimeMillis: 449,
+  totalKeysExamined: 0,
+  totalDocsExamined: 1000000,
+  executionStages: {
+    stage: 'COLLSCAN',
+    filter: { email: [Object] },
+    nReturned: 1,
+    executionTimeMillisEstimate: 22,
+    works: 1000001,
+    advanced: 1,
+    needTime: 999999,
+    needYield: 0,
+    saveState: 1000,
+    restoreState: 1000,
+    isEOF: 1,
+    direction: 'forward',
+    docsExamined: 1000000
+  }
+}
+With index: {
+  executionSuccess: true,
+  nReturned: 1,
+  executionTimeMillis: 0,
+  totalKeysExamined: 1,
+  totalDocsExamined: 1,
+  executionStages: {
+    stage: 'FETCH',
+    nReturned: 1,
+    executionTimeMillisEstimate: 0,
+    works: 2,
+    advanced: 1,
+    needTime: 0,
+    needYield: 0,
+    saveState: 0,
+    restoreState: 0,
+    isEOF: 1,
+    docsExamined: 1,
+    alreadyHasObj: 0,
+    inputStage: {
+      stage: 'IXSCAN',
+      nReturned: 1,
+      executionTimeMillisEstimate: 0,
+      works: 2,
+      advanced: 1,
+      needTime: 0,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      keyPattern: [Object],
+      indexName: 'email_1',
+      isMultiKey: false,
+      multiKeyPaths: [Object],
+      isUnique: true,
+      isSparse: false,
+      isPartial: false,
+      indexVersion: 2,
+      direction: 'forward',
+      indexBounds: [Object],
+      keysExamined: 1,
+      seeks: 1,
+      dupsTested: 0,
+      dupsDropped: 0
+    }
+  }
+}
+Indexes: [
+  '_id_',
+  'group_name_1',
+  'group_name_1_grade_-1',
+  'email_1',
+  'name_text'
+]
+Text search: [
+  {
+    _id: new ObjectId('6b0c7ab3e4d8af2e7e394f11'),
+    name: 'Ivan Petrov',
+    score: 0.75
+  },
+  {
+    _id: new ObjectId('6b0c7ab1e4d8af2e7e3477c1'),
+    name: 'Ivan Petrov',
+    score: 0.75
+  },
+  {
+    _id: new ObjectId('6b0c7ab0e4d8af2e7e31a799'),
+    name: 'Ivan Petrov',
+    score: 0.75
+  },
+  {
+    _id: new ObjectId('6b0c7ab3e4d8af2e7e38e7fb'),
+    name: 'Ivan Petrov',
+    score: 0.75
+  },
+  {
+    _id: new ObjectId('6b0c7ab1e4d8af2e7e355359'),
+    name: 'Ivan Petrov',
+    score: 0.75
+  }
+]
+All real MongoDB execution checks passed.
